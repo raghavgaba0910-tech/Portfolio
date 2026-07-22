@@ -203,25 +203,66 @@
 })();
 
 /* ====================================================================
-   5. SKILL BAR FILL ANIMATION
+   5. SKILL CHIPS — cursor tilt/glow, click pulse, staggered reveal
 ==================================================================== */
-(function skillBars() {
-  const cards = document.querySelectorAll('.skill-card');
+(function skillChips() {
+  const chips = document.querySelectorAll('.skill-chip');
+  const categories = document.querySelectorAll('.skill-category');
+  const canHover = window.matchMedia('(hover: hover)').matches;
 
-  const observer = new IntersectionObserver((entries) => {
+  // Stagger each category's chips in as it scrolls into view
+  // (reuses the same threshold pattern as the reveal-on-scroll block above).
+  const categoryObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const card = entry.target;
-        const level = card.dataset.level || 0;
-        const fill = card.querySelector('.skill-fill');
-        fill.style.setProperty('--target-width', `${level}%`);
-        card.classList.add('in-view');
-        observer.unobserve(card);
-      }
+      if (!entry.isIntersecting) return;
+      const category = entry.target;
+      category.querySelectorAll('.skill-chip').forEach((chip, i) => {
+        chip.style.animationDelay = `${i * 60}ms`;
+      });
+      category.classList.add('in-view');
+      categoryObserver.unobserve(category);
     });
-  }, { threshold: 0.3 });
+  }, { threshold: 0.2 });
 
-  cards.forEach(card => observer.observe(card));
+  categories.forEach(cat => categoryObserver.observe(cat));
+
+  chips.forEach(chip => {
+    // Desktop: subtle 3D tilt + glow that follows the cursor.
+    if (canHover) {
+      chip.addEventListener('mousemove', (e) => {
+        const rect = chip.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Glow position (as a %) for the ::before radial-gradient.
+        chip.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+        chip.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+
+        // Small tilt, capped at a few degrees so it stays subtle.
+        const tiltX = ((x / rect.width) - 0.5) * 10;
+        const tiltY = ((y / rect.height) - 0.5) * -10;
+        chip.style.setProperty('--rx', `${tiltX}deg`);
+        chip.style.setProperty('--ry', `${tiltY}deg`);
+      });
+
+      chip.addEventListener('mouseleave', () => {
+        chip.style.setProperty('--rx', '0deg');
+        chip.style.setProperty('--ry', '0deg');
+      });
+    }
+
+    // Any device: a small pulse ring on click/tap, positioned at the
+    // pointer. Purely decorative — removed after its animation ends.
+    chip.addEventListener('click', (e) => {
+      const rect = chip.getBoundingClientRect();
+      const pulse = document.createElement('span');
+      pulse.className = 'skill-chip-pulse';
+      pulse.style.setProperty('--px', `${e.clientX - rect.left}px`);
+      pulse.style.setProperty('--py', `${e.clientY - rect.top}px`);
+      chip.appendChild(pulse);
+      pulse.addEventListener('animationend', () => pulse.remove());
+    });
+  });
 })();
 
 /* ====================================================================
