@@ -1,518 +1,1054 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raghav Gaba | Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raghav Gaba | AI/ML &amp; Full-Stack Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Raghav Gaba — B.Tech CSE (AI & ML) student at COER University, Roorkee. Machine learning pipelines, computer vision, recommendation systems, and full-stack web apps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
 
-<!-- ============ CANVAS BACKGROUND (HERO) ============ -->
-<canvas id="neural-canvas"></canvas>
+<body class="intro-lock">
 
-<!-- ============ NAVIGATION ============ -->
-<nav class="navbar" id="navbar">
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo">RG<span class="dot">.</span></a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
-      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-      <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-      <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-      <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
-      <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
-      <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<!-- ============ HERO SECTION ============ -->
-<header id="hero" class="hero section">
-  <div class="hero-content">
-    <p class="hero-eyebrow">// Hello, I'm</p>
-    <h1 class="hero-title">
-      <span class="hero-name">Raghav Gaba</span>
-      <span class="hero-role" id="role-text"></span>
-    </h1>
-    <p class="hero-desc">
-      I build intelligent systems and full-stack applications — turning data
-      and ideas into clean, working products. Currently exploring AI/ML,
-      web development, and everything in between.
-    </p>
-    <div class="hero-actions">
-      <!-- Replace href below with the path/URL to your actual resume file -->
-      <a href="resume.pdf" download class="btn btn-primary">
-        <span>Download Resume</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-      </a>
-      <a href="#contact" class="btn btn-outline">
-        <span>Get In Touch</span>
-      </a>
+  <!-- ============ INTRO SPLASH POPUP ============ -->
+  <div class="intro-splash" id="intro-splash" role="dialog" aria-label="Welcome intro" aria-modal="true">
+    <div class="intro-aura" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <div class="intro-avatar-wrap">
+        <div class="intro-avatar-ring" aria-hidden="true"></div>
+        <img src="assets/raghav.jpg" alt="Raghav Gaba" class="intro-avatar" width="168" height="168">
+      </div>
+      <h2 class="intro-name" id="intro-name" aria-label="Raghav Gaba">Raghav Gaba</h2>
+      <p class="intro-role">AI&ML Engineer &middot; Full-Stack Developer </p>
+      <div class="intro-bar" aria-hidden="true"><span></span></div>
     </div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true">
-    <span></span>
-    <p>Scroll</p>
-  </div>
-</header>
-
-<!-- ============ ABOUT SECTION ============ -->
-<section id="about" class="section about">
-  <div class="section-head">
-    <p class="section-tag">01 · Profile</p>
-    <h2 class="section-title">About Me</h2>
+    <button type="button" class="intro-skip" id="intro-skip">Click anywhere to enter</button>
   </div>
 
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>
-        I'm a developer and AI/ML enthusiast who enjoys turning ideas into
-        working software — from recommendation engines to full-stack web
-        platforms. I like understanding systems end-to-end: data, models,
-        APIs, and the interfaces people actually use.
-      </p>
-      <p>
-        My work mixes machine learning fundamentals with practical
-        engineering — building, breaking, and rebuilding projects until
-        they actually solve something useful.
-      </p>
+  <!-- ============ SCROLL PROGRESS & POINTER FX ============ -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
 
-      <div class="about-cards">
-        <div class="info-card">
-          <h3>Education</h3>
-          <p>B.Tech — Computer Science / IT</p>
-          <span class="muted">Update with your college & year</span>
-        </div>
-        <div class="info-card">
-          <h3>Core Interests</h3>
-          <p>AI / Machine Learning · Web Development · DSA · Open Source</p>
-        </div>
-      </div>
+  <!-- ============ INTERACTIVE PARTICLE CANVAS ============ -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ NAVIGATION (OG floating glassmorphic) ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo magnetic" data-cursor="TOP">RG<span class="dot">.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#hackathons" class="nav-link" data-section="hackathons">Hackathons</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"
+        aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </nav>
 
-    <!-- Visual timeline -->
-    <div class="timeline reveal">
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="timeline-year">2025 March</span>
-          <h4>Completed Schooling</h4>
-          <p>Cleared my schooling from Science with PCM with Information Practices. From here I begain the journey and my interest in coding.</p>
+  <!-- ============ HERO SECTION (Text left + larger portrait upper right) ============ -->
+  <header id="hero" class="hero section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Open to Internships at: &middot; Remote . Roorkee . Dehradun . Delhi . Noida </p>
+        <h1 class="hero-title">
+          <span class="hero-name">Raghav Gaba</span>
+          <span class="hero-role" id="role-text"></span>
+        </h1>
+        <p class="hero-desc">
+          B.Tech Computer Science (AI &amp; ML) student at COER University building
+          deep learning pipelines, computer vision tools, recommendation engines,
+          and full-stack web applications with Python, Next.js, Flask, and PostgreSQL.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary magnetic" data-cursor="VIEW">
+            <span>Explore Projects</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14m0 0l-6-6m6 6l6-6" />
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-outline magnetic" data-cursor="MAIL">
+            <span>Get In Touch</span>
+          </a>
+          <button type="button" class="btn btn-outline magnetic copy-trigger" data-copy="raghavgaba0910@gmail.com"
+            data-cursor="COPY">
+            <span class="copy-label">Copy Email</span>
+          </button>
+          <a href="assets/resume.pdf" download="Raghav_Gaba_Resume.pdf" class="btn btn-outline magnetic"
+            data-cursor="PDF">
+            <span>Download Resume</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+            </svg>
+          </a>
         </div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="timeline-year">2025 August</span>
-          <h4>Started My BTech CSE-AI&ML</h4>
-          <p>Began Computer Science journey — first steps into programming where I explored the real programming world.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="timeline-year">2025 November</span>
-          <h4>Explored the frontend coding</h4>
-          <p>After learning basics, I built my very first project i.e. Shop Pop and bild confident of working with projects.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="timeline-year">2026 January</span>
-          <h4>Explored AI & ML</h4>
-          <p>Explored the specialized AI & ML field and mastered basics. And working on small ML projects</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="timeline-year">Now</span>
-          <h4>Looking Ahead</h4>
-          <p>Open to internships & opportunities — ready to contribute and grow.</p>
-        </div>
+
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar-glow" aria-hidden="true"></div>
+        <div class="hero-avatar-ring" aria-hidden="true"></div>
+        <img src="assets/raghav.jpg" alt="Raghav Gaba portrait" class="hero-avatar" width="300" height="300">
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ SKILLS SECTION ============ -->
-<section id="skills" class="section skills">
-  <div class="section-head">
-    <p class="section-tag">02 · Toolkit</p>
-    <h2 class="section-title">Skills</h2>
-  </div>
-
-  <!--
-    ====================================================================
-    HOW TO EDIT SKILLS:
-    Each category is a .skill-category block.
-    Each skill is a .skill-card with a data-level (0-100) for the bar.
-    Just copy/paste a .skill-card to add a new skill.
-    ====================================================================
-  -->
-  <div class="skills-grid">
-
-    <div class="skill-category reveal">
-      <h3 class="skill-cat-title">AI / ML</h3>
-      <div class="skill-cards">
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Machine Learning</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>AI coding </span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Data Analysis (Pandas/NumPy)</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Deep Learning and Neural Networks</span></div>
-        </div>
-      </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <span></span>
+      <p>Scroll</p>
     </div>
+  </header>
 
-    <div class="skill-category reveal">
-      <h3 class="skill-cat-title">Programming Languages</h3>
-      <div class="skill-cards">
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Python</span></div>
+  <main>
+    <!-- ============ ABOUT & OG TIMELINE SECTION ============ -->
+    <section id="about" class="section about">
+      <div class="section-head">
+        <p class="section-tag">01 &middot; Profile</p>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a Machine Learning-focused B.Tech CSE (AI &amp; ML) student at
+            COER University, Roorkee, with hands-on experience in Python, Scikit-learn,
+            PyTorch, TensorFlow, and full-stack web engineering.
+          </p>
+          <p>
+            I enjoy understanding systems end-to-end — from data cleaning, exploratory
+            analysis, and model training to deploying usable APIs and web interfaces
+            that solve real-world problems.
+          </p>
+
+          <div class="about-cards">
+            <div class="info-card spotlight-card tilt-card">
+              <h3>Education</h3>
+              <div class="edu-row">
+                <div>
+                  <p class="edu-name">B.Tech &mdash; CSE (AI &amp; ML)</p>
+                  <span class="muted">COER University, Roorkee &middot; 2025 &ndash; 2029</span>
+                </div>
+                <span class="edu-badge">8.76 CGPA</span>
+              </div>
+              <div class="edu-row">
+                <div>
+                  <p class="edu-name">Class XII (CBSE)</p>
+                  <span class="muted">Amenity Public School &middot; 2024 &ndash; 2025</span>
+                </div>
+                <span class="edu-badge">81.6%</span>
+              </div>
+              <div class="edu-row">
+                <div>
+                  <p class="edu-name">Class X (CBSE)</p>
+                  <span class="muted">Amenity Public School &middot; 2022 &ndash; 2023</span>
+                </div>
+                <span class="edu-badge">91.2%</span>
+              </div>
+            </div>
+
+            <div class="info-card spotlight-card tilt-card">
+              <h3>Core Interests</h3>
+              <p>Machine Learning &middot; Deep Learning &middot; Computer Vision &middot; Recommendation Systems
+                &middot; Full-Stack Web &middot; DSA</p>
+            </div>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>C++</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>JavaScript</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>HTML-CSS</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Java</span></div>
+
+        <!-- OG Vertical Visual Timeline with scroll-linked progress spine -->
+        <div class="timeline reveal" id="timeline">
+          <div class="timeline-progress" id="timeline-progress" aria-hidden="true"></div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card spotlight-card tilt-card">
+              <span class="timeline-year">2025 March</span>
+              <h4>Completed Schooling</h4>
+              <p>Finished Class XII (CBSE) in Science (PCM) with Information Practices from Amenity Public School
+                (81.6%), sparking my interest in programming.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card spotlight-card tilt-card">
+              <span class="timeline-year">2025 August</span>
+              <h4>Started B.Tech CSE (AI &amp; ML)</h4>
+              <p>Joined COER University, Roorkee and jumped straight into building — competing in Internal Hackathon 6.0
+                (SIH 2025) with an IoT flood &amp; earthquake detector.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card spotlight-card tilt-card">
+              <span class="timeline-year">2025 October &ndash; November</span>
+              <h4>Manthan '25 &amp; First Web Builds</h4>
+              <p>Built an Ayurveda-based cooling panel prototype at Manthan '25 National Hackathon and shipped early
+                frontend projects like Shop Pop.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card spotlight-card tilt-card">
+              <span class="timeline-year">2026 January &ndash; June</span>
+              <h4>Deep Dive into AI, ML &amp; Full-Stack</h4>
+              <p>Built OpenCV tools, a Flask digital banking app, and began end-to-end ML systems alongside 50+ C++ DSA
+                solutions on LeetCode.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card spotlight-card tilt-card">
+              <span class="timeline-year">2026 July &ndash; August</span>
+              <h4>Thiranex Internship &amp; HACK'NTECH 10.0</h4>
+              <p>Completed a remote Data Science Internship at Thiranex IT Solutions and developed GuruKul AI during a
+                12-hour hackathon at COER University.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot active"></div>
+            <div class="timeline-card spotlight-card tilt-card">
+              <span class="timeline-year">Now</span>
+              <h4>Shipping &amp; Looking Ahead</h4>
+              <p>Launching projects like Retinal Health Tech, UniConnect, RaTan, BodyFat Health Recommender, and Destiny
+                — open to ML &amp; full-stack internships.</p>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- ============ SKILLS SECTION ============ -->
+    <section id="skills" class="section skills">
+      <div class="section-head">
+        <p class="section-tag">02 &middot; Toolkit</p>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">Programming Languages</h3>
+          <div class="skill-chips">
+            <button type="button" class="skill-chip">Python</button>
+            <button type="button" class="skill-chip">C++</button>
+            <button type="button" class="skill-chip">Java</button>
+            <button type="button" class="skill-chip">SQL</button>
+            <button type="button" class="skill-chip">TypeScript</button>
+            <button type="button" class="skill-chip">JavaScript</button>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">Machine Learning &amp; AI</h3>
+          <div class="skill-chips">
+            <button type="button" class="skill-chip">Machine Learning</button>
+            <button type="button" class="skill-chip">Deep Learning</button>
+            <button type="button" class="skill-chip">Computer Vision</button>
+            <button type="button" class="skill-chip">Supervised Learning</button>
+            <button type="button" class="skill-chip">Classification</button>
+            <button type="button" class="skill-chip">Regression</button>
+            <button type="button" class="skill-chip">Recommendation Systems</button>
+            <button type="button" class="skill-chip">Feature Engineering</button>
+            <button type="button" class="skill-chip">Model Evaluation</button>
+            <button type="button" class="skill-chip">Model Interpretability</button>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">ML Frameworks &amp; Libraries</h3>
+          <div class="skill-chips">
+            <button type="button" class="skill-chip">Scikit-learn</button>
+            <button type="button" class="skill-chip">PyTorch</button>
+            <button type="button" class="skill-chip">TensorFlow</button>
+            <button type="button" class="skill-chip">Keras</button>
+            <button type="button" class="skill-chip">OpenCV</button>
+            <button type="button" class="skill-chip">MediaPipe</button>
+            <button type="button" class="skill-chip">Pandas</button>
+            <button type="button" class="skill-chip">NumPy</button>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">Data Science &amp; Viz</h3>
+          <div class="skill-chips">
+            <button type="button" class="skill-chip">EDA</button>
+            <button type="button" class="skill-chip">Data Cleaning</button>
+            <button type="button" class="skill-chip">Data Preprocessing</button>
+            <button type="button" class="skill-chip">Matplotlib</button>
+            <button type="button" class="skill-chip">Seaborn</button>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">Web &amp; Databases</h3>
+          <div class="skill-chips">
+            <button type="button" class="skill-chip">Next.js</button>
+            <button type="button" class="skill-chip">Flask</button>
+            <button type="button" class="skill-chip">HTML</button>
+            <button type="button" class="skill-chip">CSS</button>
+            <button type="button" class="skill-chip">Tailwind CSS</button>
+            <button type="button" class="skill-chip">MySQL</button>
+            <button type="button" class="skill-chip">PostgreSQL</button>
+            <button type="button" class="skill-chip">Supabase</button>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">Tools &amp; Platforms</h3>
+          <div class="skill-chips">
+            <button type="button" class="skill-chip">Git &amp; GitHub</button>
+            <button type="button" class="skill-chip">Jupyter Notebook</button>
+            <button type="button" class="skill-chip">Vercel</button>
+            <button type="button" class="skill-chip">LiveKit Cloud</button>
+            <button type="button" class="skill-chip">ReportLab</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS SECTION (Default: AI & ML, NO 'All', ALL GitHub repos) ============ -->
+    <section id="projects" class="section projects">
+      <div class="section-head section-head-flex">
+        <div>
+          <p class="section-tag">03 &middot; Work</p>
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="ml"
+            data-cursor="FILTER">AI &amp; ML <span>4</span></button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="fullstack"
+            data-cursor="FILTER">Full-Stack <span>6</span></button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="cv"
+            data-cursor="FILTER">Vision &amp; AR <span>3</span></button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="webdsa"
+            data-cursor="FILTER">Web &amp; DSA <span>4</span></button>
+        </div>
+      </div>
+
+      <div class="projects-grid grid-2" id="projects-grid">
+
+        <!-- 01 Retinal Health Tech (ml, cv) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="ml cv">
+          <div class="project-card-top">
+            <span class="project-num">DEEP LEARNING &middot; 85%+ ACC</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/Retinal-health-tech" target="_blank" rel="noopener"
+                class="project-link" aria-label="Retinal Health Tech on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Retinal Health Tech</h3>
+          <p class="project-desc">
+            CNN-based diabetic retinopathy detection pipeline on retinal fundus images (85%+ accuracy), with OpenCV
+            preprocessing, interpretability overlays, Flask UI, and automated PDF reports.
+          </p>
+          <div class="project-tags">
+            <span>TensorFlow</span><span>Keras</span><span>OpenCV</span><span>Flask</span><span>ReportLab</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="retinal" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/Retinal-health-tech" target="_blank" rel="noopener"
+                class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 RaTan Music Recommendation System (ml, fullstack) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="ml fullstack">
+          <div class="project-card-top">
+            <span class="project-num">RECOMMENDER ML &middot; 82%+ ACC</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/Music-Recommendation-System" target="_blank"
+                rel="noopener" class="project-link" aria-label="RaTan Music Recommendation System on GitHub"
+                data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">RaTan &mdash; Music Recommender</h3>
+          <p class="project-desc">
+            Hybrid ML music recommendation engine (82%+ accuracy) blending cosine-similarity audio features and
+            collaborative filtering with dynamic weighting for cold-start users. Backed by Flask &amp; MySQL.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>Scikit-learn</span><span>Flask</span><span>MySQL</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="ratan" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/Music-Recommendation-System" target="_blank"
+                rel="noopener" class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 BodyFat Health Recommender (ml, fullstack) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="ml fullstack">
+          <div class="project-card-top">
+            <span class="project-num">PREDICTIVE ML &middot; LIVE</span>
+            <div class="project-icon-links">
+              <a href="https://body-health-two.vercel.app" target="_blank" rel="noopener" class="project-link live"
+                aria-label="BodyFat Health Recommender Live Site" data-cursor="LIVE">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+              <a href="https://github.com/raghavgaba0910-tech/Body-Health" target="_blank" rel="noopener"
+                class="project-link" aria-label="Body-Health on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">BodyFat Health Recommender</h3>
+          <p class="project-desc">
+            Predicts body fat %, BMI, daily calories, and protein targets using Scikit-learn Linear Regression models
+            behind a Flask REST API, paired with personalized diet and workout plans.
+          </p>
+          <div class="project-tags">
+            <span>Scikit-learn</span><span>Joblib</span><span>Flask</span><span>Tailwind CSS</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="bodyhealth" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://body-health-two.vercel.app" target="_blank" rel="noopener" class="project-cta"
+                data-cursor="LIVE">Live &#8599;</a>
+              <a href="https://github.com/raghavgaba0910-tech/Body-Health" target="_blank" rel="noopener"
+                class="project-cta secondary" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 Thiranex Intern Tasks (ml) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="ml">
+          <div class="project-card-top">
+            <span class="project-num">DATA SCIENCE &middot; INTERNSHIP</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/Thiranex-Intern" target="_blank" rel="noopener"
+                class="project-link" aria-label="Thiranex Intern Tasks on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Thiranex Intern Tasks</h3>
+          <p class="project-desc">
+            Internship notebooks covering raw sales data cleaning &amp; visualization, house-price prediction with
+            regression models (R&sup2;/RMSE), and exploratory data analysis.
+          </p>
+          <div class="project-tags">
+            <span>Jupyter</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Seaborn</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="thiranex" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/Thiranex-Intern" target="_blank" rel="noopener"
+                class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 UniConnect (fullstack) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="fullstack" hidden>
+          <div class="project-card-top">
+            <span class="project-num">FULL-STACK &middot; LIVE</span>
+            <div class="project-icon-links">
+              <a href="https://uni-connect-pink.vercel.app" target="_blank" rel="noopener" class="project-link live"
+                aria-label="UniConnect Live Site" data-cursor="LIVE">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+              <a href="https://github.com/raghavgaba0910-tech/UNI-Connect" target="_blank" rel="noopener"
+                class="project-link" aria-label="UniConnect on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">UniConnect</h3>
+          <p class="project-desc">
+            Campus connect platform designed for COER University students to collaborate and help peers within their
+            college. Built with Next.js 14, TypeScript, Tailwind CSS, and Supabase PostgreSQL.
+          </p>
+          <div class="project-tags">
+            <span>Next.js 14</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="uniconnect" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://uni-connect-pink.vercel.app" target="_blank" rel="noopener" class="project-cta"
+                data-cursor="LIVE">Live &#8599;</a>
+              <a href="https://github.com/raghavgaba0910-tech/UNI-Connect" target="_blank" rel="noopener"
+                class="project-cta secondary" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 Destiny (fullstack — live link only, no GitHub link per request) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="fullstack" hidden>
+          <div class="project-card-top">
+            <span class="project-num">FULL-STACK &middot; LIVE</span>
+            <div class="project-icon-links">
+              <a href="https://destiny-flame.vercel.app/" target="_blank" rel="noopener" class="project-link live"
+                aria-label="Destiny Live Site" data-cursor="LIVE">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Destiny</h3>
+          <p class="project-desc">
+            Full-stack tele-therapy platform built with Next.js, Supabase (PostgreSQL), and Tailwind CSS. Features
+            one-to-one LiveKit Cloud video consultations and custom SMTP email authentication.
+          </p>
+          <div class="project-tags">
+            <span>Next.js</span><span>Supabase</span><span>LiveKit Cloud</span><span>Vercel</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="destiny" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://destiny-flame.vercel.app/" target="_blank" rel="noopener" class="project-cta"
+                data-cursor="LIVE">Live Site &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 CivicPulse (fullstack — Fork) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="fullstack" hidden>
+          <div class="project-card-top">
+            <span class="project-num">OPEN SOURCE &middot; FORK</span>
+            <div class="project-icon-links">
+              <a href="https://civic-pulse-gamma-six.vercel.app" target="_blank" rel="noopener"
+                class="project-link live" aria-label="CivicPulse Live Site" data-cursor="LIVE">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+              <a href="https://github.com/raghavgaba0910-tech/CivicPulse" target="_blank" rel="noopener"
+                class="project-link" aria-label="CivicPulse on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">CivicPulse</h3>
+          <p class="project-desc">
+            Forked map-first hyperlocal civic intelligence dashboard for reporting and tracking urban infrastructure
+            issues across Mumbai wards using React, TypeScript, Tailwind CSS, and Leaflet.
+          </p>
+          <div class="project-tags">
+            <span>React</span><span>TypeScript</span><span>Leaflet</span><span>Tailwind CSS</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="civicpulse" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://civic-pulse-gamma-six.vercel.app" target="_blank" rel="noopener" class="project-cta"
+                data-cursor="LIVE">Live &#8599;</a>
+              <a href="https://github.com/raghavgaba0910-tech/CivicPulse" target="_blank" rel="noopener"
+                class="project-cta secondary" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08 Digital Banking Web Application (fullstack) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="fullstack" hidden>
+          <div class="project-card-top">
+            <span class="project-num">FLASK &middot; WEB APP</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/Digital-Banking-Web-Application" target="_blank"
+                rel="noopener" class="project-link" aria-label="Digital Banking Web Application on GitHub"
+                data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Digital Banking Web App</h3>
+          <p class="project-desc">
+            Python (Flask) online banking simulator supporting account creation, login, deposits, withdrawals, card
+            requests, passbook orders, and transaction history.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>Flask</span><span>Jinja2</span><span>HTML/CSS</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="banking" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/Digital-Banking-Web-Application" target="_blank"
+                rel="noopener" class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 09 Fire & Water AR (cv) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="cv" hidden>
+          <div class="project-card-top">
+            <span class="project-num">COMPUTER VISION &middot; AR</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/OpenCV--1" target="_blank" rel="noopener"
+                class="project-link" aria-label="Fire and Water AR on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Fire &amp; Water AR</h3>
+          <p class="project-desc">
+            Real-time webcam augmented reality app tracking hands via MediaPipe and OpenCV to render volumetric fire
+            trails, ember sparks, liquid caustics, and orbital water droplets.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>NumPy</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="ar" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/OpenCV--1" target="_blank" rel="noopener"
+                class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 Image Editor (cv) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="cv" hidden>
+          <div class="project-card-top">
+            <span class="project-num">OPENCV &middot; UTILITY</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/Image-editor" target="_blank" rel="noopener"
+                class="project-link" aria-label="Image Editor on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Image Editor</h3>
+          <p class="project-desc">
+            My first OpenCV project — a Python utility providing essential image editing operations including resize,
+            preview, and clean exit controls.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>OpenCV</span><span>Image Processing</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="imageeditor" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/Image-editor" target="_blank" rel="noopener"
+                class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11 LeetCode Problems (webdsa) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="webdsa" hidden>
+          <div class="project-card-top">
+            <span class="project-num">DSA &middot; 51 SOLVED</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/Leet-code-problems" target="_blank" rel="noopener"
+                class="project-link" aria-label="LeetCode Problems on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">LeetCode Solutions</h3>
+          <p class="project-desc">
+            Curated repository of 51 C++ solutions covering arrays, binary search, stacks, strings, math, and greedy
+            algorithms from ongoing DSA practice.
+          </p>
+          <div class="project-tags">
+            <span>C++</span><span>DSA</span><span>Algorithms</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="leetcode" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/Leet-code-problems" target="_blank" rel="noopener"
+                class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12 SHOP-POP (webdsa) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="webdsa" hidden>
+          <div class="project-card-top">
+            <span class="project-num">FRONTEND &middot; PROTOTYPE</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/SHOP-POP" target="_blank" rel="noopener"
+                class="project-link" aria-label="SHOP-POP on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">SHOP-POP</h3>
+          <p class="project-desc">
+            Multi-page e-commerce storefront prototype built with structured HTML and responsive CSS — my first hands-on
+            web design project.
+          </p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>E-Commerce</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="shoppop" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/SHOP-POP" target="_blank" rel="noopener"
+                class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13 Feedback Form (webdsa) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="webdsa" hidden>
+          <div class="project-card-top">
+            <span class="project-num">FRONTEND &middot; FORMS</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/Feedback-form" target="_blank" rel="noopener"
+                class="project-link" aria-label="Feedback Form on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Feedback Form</h3>
+          <p class="project-desc">
+            Clean student feedback form crafted with HTML and CSS to capture structured input on courses, teaching
+            quality, facilities, and infrastructure.
+          </p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>UI Forms</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="feedback" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/Feedback-form" target="_blank" rel="noopener"
+                class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14 CALCU-X (webdsa) -->
+        <article class="project-card spotlight-card tilt-card reveal in-view" data-categories="webdsa" hidden>
+          <div class="project-card-top">
+            <span class="project-num">FRONTEND &middot; JS APP</span>
+            <div class="project-icon-links">
+              <a href="https://github.com/raghavgaba0910-tech/CALCU-X-" target="_blank" rel="noopener"
+                class="project-link" aria-label="CALCU-X on GitHub" data-cursor="CODE">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">CALCU-X</h3>
+          <p class="project-desc">
+            Styled interactive browser calculator built with HTML, CSS, and vanilla JavaScript for clean arithmetic
+            workflows.
+          </p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-details-btn" data-open-modal="calcux" data-cursor="VIEW">Details
+              &rarr;</button>
+            <div class="project-footer-links">
+              <a href="https://github.com/raghavgaba0910-tech/CALCU-X-" target="_blank" rel="noopener"
+                class="project-cta" data-cursor="CODE">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE SECTION ============ -->
+    <section id="experience" class="section experience">
+      <div class="section-head">
+        <p class="section-tag">04 &middot; Journey</p>
+        <h2 class="section-title">Experience &amp; Internships</h2>
+      </div>
+
+      <article class="experience-card spotlight-card tilt-card reveal">
+        <div class="exp-top">
+          <div>
+            <h3>Data Science Intern</h3>
+            <p class="exp-company">Thiranex IT Solutions &middot; Remote</p>
+          </div>
+          <span class="exp-date">Jul 2026 &ndash; Aug 2026</span>
+        </div>
+        <ul class="exp-list">
+          <li>Cleaned and preprocessed real-world datasets by handling missing values, outliers, and duplicate records
+            to improve data quality for ML workflows.</li>
+          <li>Developed and compared Linear Regression, Decision Tree, and Random Forest models for predictive analysis,
+            evaluating performance using R-squared and RMSE.</li>
+          <li>Performed exploratory data analysis on finance and stock-market datasets using Python, Pandas, NumPy,
+            Matplotlib, and Seaborn to identify trends and correlations.</li>
+        </ul>
+        <a href="https://github.com/raghavgaba0910-tech/Thiranex-Intern" target="_blank" rel="noopener"
+          class="project-cta" data-cursor="CODE">View Internship Repository &#8599;</a>
+      </article>
+    </section>
+
+    <!-- ============ HACKATHONS & ACHIEVEMENTS SECTION ============ -->
+    <section id="hackathons" class="section certifications">
+      <div class="section-head">
+        <p class="section-tag">05 &middot; Recognition</p>
+        <h2 class="section-title">Hackathons &amp; Achievements</h2>
+      </div>
+
+      <div class="certs-grid">
+
+        <article class="cert-card spotlight-card tilt-card reveal">
+          <div class="cert-top">
+            <span class="cert-date">Aug 2026</span>
+            <span class="cert-badge">12-Hour Sprint</span>
+          </div>
+          <div class="cert-info">
+            <h3>HACK'NTECH &mdash; Internal Hackathon 10.0</h3>
+            <p class="cert-org">COER University</p>
+            <p>Developed <strong>GuruKul AI</strong>, an AI-powered EdTech project, during a 12-hour hackathon.</p>
+          </div>
+        </article>
+
+        <article class="cert-card spotlight-card tilt-card reveal">
+          <div class="cert-top">
+            <span class="cert-date">Oct 2025</span>
+            <span class="cert-badge">National</span>
+          </div>
+          <div class="cert-info">
+            <h3>Manthan '25 &mdash; National Hackathon</h3>
+            <p class="cert-org">COER University</p>
+            <p>Developed a working prototype of an Ayurveda-based cooling panel.</p>
+          </div>
+        </article>
+
+        <article class="cert-card spotlight-card tilt-card reveal">
+          <div class="cert-top">
+            <span class="cert-date">Aug 2025</span>
+            <span class="cert-badge">SIH 2025</span>
+          </div>
+          <div class="cert-info">
+            <h3>Internal Hackathon 6.0 (SIH 2025)</h3>
+            <p class="cert-org">COER University</p>
+            <p>Developed an IoT-based flood and earthquake detection system.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION (5 inline active links, NO phone/location) ============ -->
+    <section id="contact" class="section contact">
+      <div class="section-head">
+        <p class="section-tag">06 &middot; Connect</p>
+        <h2 class="section-title">Get In Touch</h2>
+      </div>
+
+      <div class="contact-wrap reveal">
+        <p class="contact-intro">
+          Open to ML &amp; full-stack internships, hackathons, and collaborations.
+          Reach out directly or connect on any platform below.
+        </p>
+
+        <div class="contact-inline-grid">
+          <a href="mailto:raghavgaba0910@gmail.com" class="contact-card spotlight-card tilt-card" data-cursor="MAIL">
+            <span class="contact-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </span>
+            <span class="contact-text">
+              <strong>Email</strong>
+              <span>raghavgaba0910@gmail.com</span>
+            </span>
+            <span class="contact-arrow">&rarr;</span>
+          </a>
+
+          <a href="https://github.com/raghavgaba0910-tech" target="_blank" rel="noopener"
+            class="contact-card spotlight-card tilt-card" data-cursor="OPEN">
+            <span class="contact-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+            </span>
+            <span class="contact-text">
+              <strong>GitHub</strong>
+              <span>@raghavgaba0910-tech</span>
+            </span>
+            <span class="contact-arrow">&rarr;</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/raghav-gaba-49996731a/" target="_blank" rel="noopener"
+            class="contact-card spotlight-card tilt-card" data-cursor="OPEN">
+            <span class="contact-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </span>
+            <span class="contact-text">
+              <strong>LinkedIn</strong>
+              <span>raghav-gaba</span>
+            </span>
+            <span class="contact-arrow">&rarr;</span>
+          </a>
+
+          <a href="https://leetcode.com/u/raghav0510/" target="_blank" rel="noopener"
+            class="contact-card spotlight-card tilt-card" data-cursor="OPEN">
+            <span class="contact-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </span>
+            <span class="contact-text">
+              <strong>LeetCode</strong>
+              <span>u/raghav0510</span>
+            </span>
+            <span class="contact-arrow">&rarr;</span>
+          </a>
+
+          <a href="https://www.hackerrank.com/profile/raghavgaba0910" target="_blank" rel="noopener"
+            class="contact-card spotlight-card tilt-card" data-cursor="OPEN">
+            <span class="contact-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+                <path d="M9 12h6M9 8v8M15 8v8" />
+              </svg>
+            </span>
+            <span class="contact-text">
+              <strong>HackerRank</strong>
+              <span>raghavgaba0910</span>
+            </span>
+            <span class="contact-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; <span id="year"></span> Raghav Gaba. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="back-to-top" class="back-to-top magnetic" type="button" aria-label="Back to top" data-cursor="TOP">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </button>
     </div>
+  </footer>
 
-    <div class="skill-category reveal">
-      <h3 class="skill-cat-title">Frameworks & Libraries</h3>
-      <div class="skill-cards">
-        <div class="skill-card">
-          <div class="skill-card-head"><span>React</span></div>
+  <!-- ============ PROJECT DETAILS MODAL ============ -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-kicker" id="dialog-kicker"></p>
+          <h3 id="dialog-title" class="dialog-title"></h3>
         </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Node.js</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Flask</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Django</span></div>
-        </div>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close project details">&times;</button>
       </div>
+      <p class="dialog-summary" id="dialog-summary"></p>
+      <div class="dialog-section">
+        <h4>Highlights</h4>
+        <ul class="exp-list" id="dialog-highlights"></ul>
+      </div>
+      <div class="dialog-section">
+        <h4>Tech Stack</h4>
+        <div class="project-tags" id="dialog-stack"></div>
+      </div>
+      <div class="dialog-actions" id="dialog-links"></div>
     </div>
+  </dialog>
 
-    <div class="skill-category reveal">
-      <h3 class="skill-cat-title">Tools & Platforms</h3>
-      <div class="skill-cards">
-        <div class="skill-card">
-          <div class="skill-card-head"><span>Git & GitHub</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>VS Code</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>MongoDB</span></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card-head"><span>SQL</span></div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============ PROJECTS SECTION ============ -->
-<section id="projects" class="section projects">
-  <div class="section-head">
-    <p class="section-tag">03 · Work</p>
-    <h2 class="section-title">Projects</h2>
-  </div>
-
-  <!--
-    ====================================================================
-    HOW TO ADD/EDIT PROJECTS:
-    Each project is one .project-card block. To add a new project,
-    copy a whole .project-card block (from <article> to </article>)
-    and edit: title, description, tags, and the GitHub link href.
-    To remove a project, delete its whole .project-card block.
-    ====================================================================
-  -->
-  <div class="projects-grid">
-
-    <article class="project-card reveal">
-      <div class="project-card-top">
-        <span class="project-icon">🎵</span>
-        <a href="https://github.com/raghavgaba0910-tech/Music-Recommendation-System" target="_blank" rel="noopener" class="project-link" aria-label="View on GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <h3 class="project-title">Music Recommendation System</h3>
-      <p class="project-desc">
-        A machine learning–based system that recommends music tracks to users
-        based on listening patterns and content similarity.
-      </p>
-      <div class="project-tags">
-        <span>Python</span><span>Machine Learning</span><span>Recommendation Engine</span>
-      </div>
-      <a href="https://github.com/raghavgaba0910-tech/Music-Recommendation-System" target="_blank" rel="noopener" class="project-cta">View Repository →</a>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-card-top">
-        <span class="project-icon">🛒</span>
-        <a href="https://github.com/raghavgaba0910-tech/SHOP-POP" target="_blank" rel="noopener" class="project-link" aria-label="View on GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <h3 class="project-title">Shop Pop — Ultimate Ecommerce Platform</h3>
-      <p class="project-desc">
-        A full-featured e-commerce web platform with product listings, cart,
-        and a complete shopping flow built for a smooth user experience.
-      </p>
-      <div class="project-tags">
-        <span>Full Stack</span><span>E-Commerce</span><span>Web App</span>
-      </div>
-      <a href="https://github.com/raghavgaba0910-tech/SHOP-POP" target="_blank" rel="noopener" class="project-cta">View Repository →</a>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-card-top">
-        <span class="project-icon">🏦</span>
-        <a href="https://github.com/raghavgaba0910-tech/Digital-Banking-Web-Application" target="_blank" rel="noopener" class="project-link" aria-label="View on GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <h3 class="project-title">Digital Banking Web Application</h3>
-      <p class="project-desc">
-        A web application simulating digital banking operations — accounts,
-        transactions, and user management with a clean dashboard interface.
-      </p>
-      <div class="project-tags">
-        <span>Web App</span><span>Database</span><span>Authentication</span>
-      </div>
-      <a href="https://github.com/raghavgaba0910-tech/Digital-Banking-Web-Application" target="_blank" rel="noopener" class="project-cta">View Repository →</a>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-card-top">
-        <span class="project-icon">🖼️</span>
-        <a href="https://github.com/raghavgaba0910-tech/Image-editor" target="_blank" rel="noopener" class="project-link" aria-label="View on GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <h3 class="project-title">Image Editor</h3>
-      <p class="project-desc">
-        A tool for applying filters, edits, and transformations to images
-        with a simple and interactive interface.
-      </p>
-      <div class="project-tags">
-        <span>Image Processing</span><span>Web App</span>
-      </div>
-      <a href="https://github.com/raghavgaba0910-tech/Image-editor" target="_blank" rel="noopener" class="project-cta">View Repository →</a>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-card-top">
-        <span class="project-icon">🧮</span>
-        <a href="https://github.com/raghavgaba0910-tech/Go-Calculus" target="_blank" rel="noopener" class="project-link" aria-label="View on GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <h3 class="project-title">Go-Calculus (C++ Calculator)</h3>
-      <p class="project-desc">
-        A C++ calculator application supporting calculus-related operations
-        with a focus on clean logic and accurate computation.
-      </p>
-      <div class="project-tags">
-        <span>C++</span><span>Math</span><span>CLI / App</span>
-      </div>
-      <a href="https://github.com/raghavgaba0910-tech/Go-Calculus" target="_blank" rel="noopener" class="project-cta">View Repository →</a>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-card-top">
-        <span class="project-icon">📝</span>
-        <a href="https://github.com/raghavgaba0910-tech/Feedback-form" target="_blank" rel="noopener" class="project-link" aria-label="View on GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <h3 class="project-title">Feedback Form</h3>
-      <p class="project-desc">
-        A simple, clean feedback form built to collect and manage user
-        responses efficiently.
-      </p>
-      <div class="project-tags">
-        <span>Frontend</span><span>Forms</span>
-      </div>
-      <a href="https://github.com/raghavgaba0910-tech/Feedback-form" target="_blank" rel="noopener" class="project-cta">View Repository →</a>
-    </article>
-
-    <!-- TO ADD A NEW PROJECT: copy an <article class="project-card reveal">...</article>
-         block from above, paste it here, then edit icon, title, desc, tags & links. -->
-
-  </div>
-</section>
-
-<!-- ============ EXPERIENCE SECTION ============ -->
-<section id="experience" class="section experience">
-  <div class="section-head">
-    <p class="section-tag">04 · Journey</p>
-    <h2 class="section-title">Experience &amp; Internships</h2>
-  </div>
-
-  <div class="experience-empty reveal">
-    <div class="experience-empty-icon">🚀</div>
-    <h3>Currently Seeking Opportunities</h3>
-    <p>
-      I haven't taken on an internship or formal role yet — but I'm actively
-      looking for opportunities where I can apply my skills in AI/ML and
-      full-stack development, learn from real-world projects, and contribute
-      to a team.
-    </p>
-    <p class="muted">
-      If you're hiring or know of an opening that fits, I'd love to connect —
-      see the <a href="#contact">Contact</a> section below.
-    </p>
-  </div>
-</section>
-
-<!-- ============ CERTIFICATIONS SECTION ============ -->
-<section id="certifications" class="section certifications">
-  <div class="section-head">
-    <p class="section-tag">05 · Recognition</p>
-    <h2 class="section-title">Certifications &amp; Achievements</h2>
-  </div>
-
-  <!--
-    ====================================================================
-    HOW TO ADD A CERTIFICATE:
-    1. Put your certificate image inside an "assets/certs/" folder
-       next to this HTML file (create the folder if it doesn't exist).
-    2. Copy a .cert-card block below, paste it, then edit:
-       - src="assets/certs/your-image.jpg"  (image path)
-       - alt text (short description for accessibility)
-       - <h3> title (name of certificate / hackathon / course)
-       - <p> description (issuer, date, what it was for)
-    ====================================================================
-  -->
-  <div class="certs-grid">
-
-    <article class="cert-card reveal">
-      <div class="cert-img-wrap">
-        <img src="assets/certs/sample-certificate.jpg" alt="Sample certificate placeholder" loading="lazy">
-      </div>
-      <div class="cert-info">
-        <h3>Sample Certificate Title</h3>
-        <p>Issuer Name · Month Year — Replace this with your real certificate image and description.</p>
-      </div>
-    </article>
-
-    <!-- TO ADD MORE: copy the <article class="cert-card reveal">...</article>
-         block above and edit image src, title and description. -->
-
-  </div>
-</section>
-
-<!-- ============ CONTACT SECTION ============ -->
-<section id="contact" class="section contact">
-  <div class="section-head">
-    <p class="section-tag">06 · Connect</p>
-    <h2 class="section-title">Get In Touch</h2>
-  </div>
-
-  <div class="contact-wrap reveal">
-    <p class="contact-intro">
-      Open to internships, collaborations, and interesting projects.
-      Find me on the platforms below.
-    </p>
-
-    <!--
-      ====================================================================
-      HOW TO EDIT LINKS:
-      Replace the href="#" values below with your real profile URLs.
-      ====================================================================
-    -->
-    <div class="contact-grid">
-      <a href="https://github.com/raghavgaba0910-tech" target="_blank" rel="noopener" class="contact-card">
-        <span class="contact-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.94 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.62-2.805 5.64-5.475 5.94.435.375.81 1.11.81 2.25 0 1.626-.015 2.936-.015 3.345 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </span>
-        <span class="contact-text">
-          <strong>GitHub</strong>
-          <span>github</span>
-        </span>
-        <span class="contact-arrow">→</span>
-      </a>
-
-      <a href="https://www.linkedin.com/in/raghav-gaba-49996731a/" target="_blank" rel="noopener" class="contact-card">
-        <span class="contact-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </span>
-        <span class="contact-text">
-          <strong>LinkedIn</strong>
-          <span>linkedin</span>
-        </span>
-        <span class="contact-arrow">→</span>
-      </a>
-
-      <a href="https://leetcode.com/u/raghav0510/" target="_blank" rel="noopener" class="contact-card">
-        <span class="contact-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 1.5c-.83 0-1.5.67-1.5 1.5v2.086L4.328 9.75H1.5C.67 9.75 0 10.42 0 11.25v3c0 .83.67 1.5 1.5 1.5h2.828l4.672 4.664V22.5c0 .83.67 1.5 1.5 1.5h3c.83 0 1.5-.67 1.5-1.5v-2.086l4.672-4.664H22.5c.83 0 1.5-.67 1.5-1.5v-3c0-.83-.67-1.5-1.5-1.5h-2.828L15 5.086V3c0-.83-.67-1.5-1.5-1.5h-3z"/></svg>
-        </span>
-        <span class="contact-text">
-          <strong>LeetCode</strong>
-          <span>leetcode</span>
-        </span>
-        <span class="contact-arrow">→</span>
-      </a>
-
-      <a href="https://www.hackerrank.com/profile/raghavgaba0910" target="_blank" rel="noopener" class="contact-card">
-        <span class="contact-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8zm-1-13h2v6h-2zm0 7h2v2h-2z"/></svg>
-        </span>
-        <span class="contact-text">
-          <strong>HackerRank</strong>
-          <span>hackerrank</span>
-        </span>
-        <span class="contact-arrow">→</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="footer-inner">
-    <p class="footer-copy">© <span id="year"></span> Raghav Gaba. All rights reserved.</p>
-    <ul class="footer-links">
-      <li><a href="#hero">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </button>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
